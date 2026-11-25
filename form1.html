@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Ticket Booking Form</title>
+</head>
+<body>
+
+<h2>Flight Ticket Booking Form</h2>
+
+<form action="#" method="post">
+
+    <fieldset>
+        <legend>Passenger Personal Details</legend>
+
+        <label>Passenger Name:</label>
+        <input type="text" name="name" placeholder="Enter Full Name" required>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Enter Password">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter Email">
+        <br><br>
+
+        <label>Mobile Number:</label>
+        <input type="tel" name="mobile" placeholder="Enter Mobile Number">
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="1" max="120">
+        <br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob">
+        <br><br>
+
+        <label>Preferred Boarding Time:</label>
+        <input type="time" name="time">
+        <br><br>
+
+        <label>Travel Date and Time:</label>
+        <input type="datetime-local" name="travel">
+        <br><br>
+
+        <label>Travel Month:</label>
+        <input type="month" name="month">
+        <br><br>
+
+        <label>Travel Week:</label>
+        <input type="week" name="week">
+        <br><br>
+
+        <label>Passport Website:</label>
+        <input type="url" name="website" placeholder="Enter Website URL">
+        <br><br>
+
+        <label>Search Flight:</label>
+        <input type="search" name="search" placeholder="Search Flight">
+        <br><br>
+
+        <label>Favorite Color:</label>
+        <input type="color" name="color">
+        <br><br>
+
+        <label>Upload ID Proof:</label>
+        <input type="file" name="idproof">
+        <br><br>
+
+        <label>Travel Experience:</label>
+        <input type="range" name="experience" min="0" max="10">
+        <br><br>
+
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Flight Details</legend>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+
+        <label>Travel Class:</label>
+        <input type="radio" name="class" value="Economy"> Economy
+        <input type="radio" name="class" value="Business"> Business
+        <input type="radio" name="class" value="First Class"> First Class
+        <br><br>
+
+        <label>Services Required:</label>
+        <input type="checkbox" name="service" value="Meals"> Meals
+        <input type="checkbox" name="service" value="Extra Baggage"> Extra Baggage
+        <input type="checkbox" name="service" value="Window Seat"> Window Seat
+        <input type="checkbox" name="service" value="Wheelchair"> Wheelchair Assistance
+        <br><br>
+
+        <label>Departure City:</label>
+        <select name="departure">
+            <option value="">Select Departure City</option>
+            <optgroup label="Andhra Pradesh">
+                <option>Vijayawada</option>
+                <option>Visakhapatnam</option>
+                <option>Tirupati</option>
+            </optgroup>
+            <optgroup label="Other Cities">
+                <option>Hyderabad</option>
+                <option>Chennai</option>
+                <option>Delhi</option>
+                <option>Mumbai</option>
+                <option>Bengaluru</option>
+            </optgroup>
+        </select>
+        <br><br>
+
+        <label>Destination City:</label>
+        <select name="destination">
+            <option value="">Select Destination</option>
+            <optgroup label="India">
+                <option>Delhi</option>
+                <option>Mumbai</option>
+                <option>Hyderabad</option>
+                <option>Bengaluru</option>
+                <option>Chennai</option>
+            </optgroup>
+            <optgroup label="International">
+                <option>Dubai</option>
+                <option>Singapore</option>
+                <option>London</option>
+                <option>New York</option>
+            </optgroup>
+        </select>
+        <br><br>
+
+        <label>Airline Name:</label>
+        <input list="airlines" name="airline" placeholder="Select Airline">
+        <datalist id="airlines">
+            <option value="Air India">
+            <option value="IndiGo">
+            <option value="Air India Express">
+            <option value="Akasa Air">
+            <option value="SpiceJet">
+        </datalist>
+        <br><br>
+
+        <label>Passenger Address:</label><br>
+        <textarea name="address" rows="4" cols="40"
+                  placeholder="Enter Address"></textarea>
+        <br><br>
+
+        <label>Booking ID (Readonly):</label>
+        <input type="text" name="bookingid" value="FLT2026001" readonly>
+        <br><br>
+
+        <label>Airport Code (Disabled):</label>
+        <input type="text" value="IND" disabled>
+        <br><br>
+
+        <input type="hidden" name="bookingtype" value="Flight Booking">
+
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Booking Actions</legend>
+
+        <input type="submit" value="Book Ticket">
+        <input type="reset" value="Clear Form">
+
+        <input type="button" value="Click Me"
+               onclick="alert('Welcome to Flight Booking!')">
+
+        <button type="button">Check Booking</button>
+
+    </fieldset>
+
+</form>
+
+</body>
+</html>

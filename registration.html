@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+<h1>Student Registration Form</h1>
+
+<form action="#" method="post">
+
+    <fieldset>
+        <legend>Personal Details</legend>
+
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" name="name" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <label for="roll">Roll Number:</label>
+        <input type="text" id="roll" name="roll" required>
+        <br><br>
+
+        <label for="dept">Department:</label>
+        <select id="dept" name="department">
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+        </select>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Gender</legend>
+
+        <input type="radio" id="male" name="gender" value="Male">
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="Female">
+        <label for="female">Female</label>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Select Activities</legend>
+
+        <input type="checkbox" id="sports" name="activity" value="Sports">
+        <label for="sports">Sports</label>
+
+        <input type="checkbox" id="technical" name="activity" value="Technical">
+        <label for="technical">Technical Fest</label>
+    </fieldset>
+
+    <br>
+
+    <label for="message">Comments:</label>
+    <br>
+    <textarea id="message" name="message" rows="4" cols="30"></textarea>
+
+    <br><br>
+
+    <button type="submit">Register</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Care Hospital - Patient Appointment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eef4f8;
+            color: #222;
+        }
+
+        header {
+            background-color: #0a6aa8;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background-color: #084f7d;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 18px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #0a6aa8;
+        }
+
+        /* Pakka Pakkana Layout */
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row section {
+            flex: 1;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row div {
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e8f2fa;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            background-color: #0a6aa8;
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #084f7d;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>City Care Hospital</h1>
+        <p>Patient Appointment Management Website</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointment">Book Appointment</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+
+        <!-- SERVICES & DOCTORS - PAKKA PAKKANA -->
+        <div class="row">
+
+            <section id="services">
+                <h2>Our Services</h2>
+                <ul>
+                    <li>General Medicine & Health Checkup</li>
+                    <li>Cardiology - Heart Care</li>
+                    <li>Pediatrics - Child Care</li>
+                    <li>Emergency Care - 24/7 Available</li>
+                </ul>
+            </section>
+
+            <section id="doctors">
+                <h2>Our Doctors</h2>
+                <table>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Days</th>
+                    </tr>
+                    <tr>
+                        <td>Dr. Priya Sharma</td>
+                        <td>General Medicine</td>
+                        <td>Mon - Fri</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Rahul Verma</td>
+                        <td>Cardiology</td>
+                        <td>Mon, Wed, Fri</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Anitha Rao</td>
+                        <td>Pediatrics</td>
+                        <td>Tue, Thu, Sat</td>
+                    </tr>
+                </table>
+            </section>
+
+        </div>
+
+        <!-- APPOINTMENT FORM -->
+        <section id="appointment">
+            <h2>Book Patient Appointment</h2>
+            <p>Please fill all details to book your appointment.</p>
+
+            <form>
+
+                <div class="form-row">
+                    <div>
+                        <label for="name">Patient Full Name:</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div>
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div>
+                        <label for="dob">Date of Birth:</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="doctor">Select Doctor:</label>
+                        <select id="doctor" required>
+                            <option value="">-- Select Doctor --</option>
+                            <option>Dr. Priya Sharma - General Medicine</option>
+                            <option>Dr. Rahul Verma - Cardiology</option>
+                            <option>Dr. Anitha Rao - Pediatrics</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="date">Appointment Date:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="time">Preferred Time:</label>
+                        <input type="time" id="time" required>
+                    </div>
+                    <div>
+                        <label for="reason">Reason for Visit:</label>
+                        <textarea id="reason" rows="2" placeholder="Describe symptoms / reason" required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit">Book Appointment</button>
+
+            </form>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>City Care Hospital, Main Road, Armoor</p>
+            <p>Phone: 98765 43210 | Email: care@citycarehospital.com</p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 City Care Hospital. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
