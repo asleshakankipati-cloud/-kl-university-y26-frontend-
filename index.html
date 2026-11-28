@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Campus Dashboard</title>
+
+<style>
+
+/* 1. CSS VARIABLES */
+
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f1f5f9;
+    --card-bg: white;
+    --text-color: #1e293b;
+    --border-color: #cbd5e1;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    --spacing: 20px;
+}
+
+/* 2. DARK MODE */
+
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --border-color: #475569;
+    --shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* 3. GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.4s, color 0.4s;
+}
+
+/* 4. HEADER */
+
+header {
+    background: var(--card-bg);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h2 {
+    color: var(--primary-color);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* 5. BUTTONS */
+
+button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+/* 6. MAIN SECTION */
+
+.container {
+    padding: 30px 5%;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    color: var(--primary-color);
+    font-size: 32px;
+}
+
+/* 7. DASHBOARD CARDS */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing);
+    container-type: inline-size;
+}
+
+.card {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: appear 0.8s ease;
+}
+
+/* 8. HAS SELECTOR */
+
+.card:has(button:hover) {
+    border: 2px solid var(--primary-color);
+    background: var(--card-bg);
+}
+
+.announcement:has(h2) {
+    border-left: 5px solid orange;
+}
+
+/* 9. CARD HOVER EFFECT */
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+    color: var(--primary-color);
+}
+
+/* 10. CONTAINER QUERIES */
+
+@container (max-width: 500px) {
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+}
+
+/* 11. ENTRANCE ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 12. FOOTER */
+
+footer {
+    background: var(--card-bg);
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* 13. RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+}
+
+/* 14. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <h2>🎓 KL University</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#services">Services</a>
+    </nav>
+
+    <button id="themeToggle" onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="container" id="home">
+
+    <section class="welcome">
+
+        <h1>Smart Campus Dashboard</h1>
+
+        <p>
+            Welcome to KL University Smart Campus Portal!
+            Explore events, clubs, announcements and services.
+        </p>
+
+    </section>
+
+    <!-- FOUR DASHBOARD CARDS -->
+
+    <section class="dashboard">
+
+        <div class="card" id="events">
+
+            <h2>📅 Campus Events</h2>
+
+            <p>
+                Explore upcoming university events,
+                workshops and technical programs.
+            </p>
+
+            <button onclick="showMessage('Campus Events')">
+                View Events
+            </button>
+
+        </div>
+
+        <div class="card" id="clubs">
+
+            <h2>🎯 Student Clubs</h2>
+
+            <p>
+                Join technical, cultural and sports clubs
+                to improve your skills.
+            </p>
+
+            <button onclick="showMessage('Student Clubs')">
+                Explore Clubs
+            </button>
+
+        </div>
+
+        <div class="card announcement" id="announcements">
+
+            <h2>📢 Announcements</h2>
+
+            <p>
+                Check the latest university announcements
+                and important notifications.
+            </p>
+
+            <a href="https://lms.kluniversity.in/mod/forum/view.php?id=143720"
+               target="_blank">
+                <button>Read More</button>
+            </a>
+
+        </div>
+
+        <div class="card" id="services">
+
+            <h2>🏫 Campus Services</h2>
+
+            <p>
+                Access library, hostel, transport
+                and other campus services.
+            </p>
+
+            <button onclick="showMessage('Campus Services')">
+                View Services
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 KL University</p>
+
+    <p>Smart Campus Dashboard</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// LIGHT AND DARK MODE TOGGLE
+
+function toggleTheme() {
+
+    const body = document.body;
+
+    const button = document.getElementById("themeToggle");
+
+    if (body.getAttribute("data-theme") === "dark") {
+
+        body.removeAttribute("data-theme");
+
+        button.innerHTML = "🌙 Dark Mode";
+
+    } else {
+
+        body.setAttribute("data-theme", "dark");
+
+        button.innerHTML = "☀️ Light Mode";
+
+    }
+
+}
+
+// CARD BUTTON FUNCTIONALITY
+
+function showMessage(name) {
+
+    alert("Welcome to " + name + "!");
+
+}
+
+</script>
+
+</body>
+</html>
