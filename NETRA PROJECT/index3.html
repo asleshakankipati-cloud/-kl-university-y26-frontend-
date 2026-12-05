@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA Fleet Overview</title>
+
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Browser Header -->
+    <div class="browser">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="address">127.0.0.1:5500/index.html</div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h2>NETRA</h2>
+    </div>
+
+    <!-- Fleet Overview -->
+    <section class="overview">
+        <div>
+            <h1>Fleet Overview</h1>
+            <p>Monitor all campus rover activities.</p>
+        </div>
+
+        <div class="live">
+            ● LIVE MONITORING
+        </div>
+    </section>
+
+    <!-- Fleet Management -->
+    <section class="fleet">
+
+        <div class="fleet-header">
+            <div>
+                <h2>Fleet Management</h2>
+                <p>Campus rover information</p>
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search"
+                placeholder="Search rover or zone..."
+            >
+        </div>
+
+        <!-- Rover Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Rover ID</th>
+                    <th>Zone</th>
+                    <th>Status</th>
+                    <th>Battery</th>
+                    <th>Temperature</th>
+                    <th>Sonar Distance</th>
+                    <th>Speed</th>
+                </tr>
+            </thead>
+
+            <tbody id="roverData"></tbody>
+        </table>
+
+        <p class="empty" id="emptyMessage">
+            Select a rover row to view its sensor readings and telemetry history.
+        </p>
+
+    </section>
+
+</div>
+
+<script src="script2.js"></script>
+
+</body>
+</html>
