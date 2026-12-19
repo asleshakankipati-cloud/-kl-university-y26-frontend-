@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA | Robot Mission Control</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-logo">N</div>
+        <div>
+            <h1>NETRA</h1>
+            <p>ROBOT MISSION CONTROL</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#telemetry">Telemetry</a>
+        <a href="#alerts">Alerts</a>
+    </nav>
+
+    <div class="header-right">
+        <span class="online-dot"></span>
+        <span>SYSTEM ONLINE</span>
+        <time id="clock">--:--:--</time>
+    </div>
+
+    <button id="dispatch-btn">+ Dispatch Mission</button>
+</header>
+
+<main class="page">
+
+    <section id="dashboard" class="section-heading">
+        <div>
+            <h2>Fleet Overview</h2>
+            <p>Monitor all campus rover activities.</p>
+        </div>
+        <span class="live-tag">● LIVE MONITORING</span>
+    </section>
+
+    <section class="kpi-grid">
+        <article class="kpi-card">
+            <span class="kpi-label">ROVERS ONLINE</span>
+            <h2 id="online-count">0 / 0</h2>
+            <p>Active rover units</p>
+        </article>
+
+        <article class="kpi-card">
+            <span class="kpi-label">AVERAGE BATTERY</span>
+            <h2 id="average-battery">0%</h2>
+            <p>Fleet battery level</p>
+        </article>
+
+        <article class="kpi-card">
+            <span class="kpi-label">OPEN ALERTS</span>
+            <h2 id="alert-count">0</h2>
+            <p>Requires attention</p>
+        </article>
+
+        <article class="kpi-card">
+            <span class="kpi-label">DISTANCE TODAY</span>
+            <h2 id="distance">0 km</h2>
+            <p>Total simulated distance</p>
+        </article>
+    </section>
+
+    <section id="fleet" class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Fleet Management</h2>
+                <p>Campus rover information</p>
+            </div>
+
+            <input
+                id="rover-search"
+                type="search"
+                placeholder="Search rover or zone..."
+                aria-label="Search rover or zone">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rover ID</th>
+                        <th>Zone</th>
+                        <th>Status</th>
+                        <th>Battery</th>
+                        <th>Temperature</th>
+                        <th>Sonar Distance</th>
+                        <th>Speed</th>
+                    </tr>
+                </thead>
+                <tbody id="fleet-body"></tbody>
+            </table>
+        </div>
+
+        <p class="table-note">
+            Select a rover row to view its sensor readings and telemetry history.
+        </p>
+
+        <div id="selected-info" class="selected-info">
+            Selected rover: R-01 · Library
+        </div>
+    </section>
+
+    <section id="telemetry" class="panel lower-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Telemetry Snapshot</h2>
+                <p>Sensor readings for the selected rover</p>
+            </div>
+            <span class="live-tag">SIMULATED DATA</span>
+        </div>
+
+        <div class="telemetry-grid">
+            <div>
+                <span>Battery</span>
+                <strong id="telemetry-battery">92%</strong>
+            </div>
+
+            <div>
+                <span>Temperature</span>
+                <strong id="telemetry-temperature">32°C</strong>
+            </div>
+
+            <div>
+                <span>Sonar</span>
+                <strong id="telemetry-sonar">120 cm</strong>
+            </div>
+
+            <div>
+                <span>Speed</span>
+                <strong id="telemetry-speed">1.2 m/s</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="alerts" class="panel lower-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Alerts</h2>
+                <p>Current fleet notifications</p>
+            </div>
+        </div>
+
+        <p class="table-note" id="alert-message">
+            No active alerts. All six sample rovers are online.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    NETRA · KL Campus Rover Fleet · Front End Frameworks
+</footer>
+
+</body>
+</html>

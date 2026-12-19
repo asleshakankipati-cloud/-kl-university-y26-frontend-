@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulation</title>
+</head>
+<body>
+
+    <h2>Student Welcome Page</h2>
+    Enter Student Name:
+    <input type="text" id="studentName">
+    <button id="btn">Submit</button>
+    <h3 id="result">Welcome Message</h3>
+    <script>
+        // Select the button
+        let button = document.getElementById("btn");
+        // Handle click event
+        button.addEventListener("click", function() {
+            // Access input value
+            let name = document.getElementById("studentName").value;
+            // Select result element
+            let output = document.getElementById("result");
+
+            // Modify HTML content
+            if (name.trim() !== "") {
+                output.innerHTML = "Welcome, " + name + "!";
+
+                // Modify CSS style
+                output.style.color = "blue";
+                output.style.backgroundColor = "lightyellow";
+            }
+            else {
+                output.innerHTML = "Please enter your name!";
+                output.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Event Handling</title>
+</head>
+<body>
+    <h2>JavaScript Event Handling</h2>
+    <!-- 1. Click Event -->
+    <button id="clickBtn">Click Me</button>
+    <p id="clickResult"></p>
+    <hr>
+    <!-- 2. Double Click Event -->
+    <button id="doubleBtn">Double Click Me</button>
+    <p id="doubleResult"></p>
+    <hr>
+    <!-- 3. Mouseover and Mouseout Events -->
+    <h3 id="mouseArea">Move Mouse Over This Heading</h3>
+    <hr>
+    <!-- 4. Keydown and Keyup Events -->
+    Enter Text:
+    <input type="text" id="keyInput">
+    <p id="keyResult"></p>
+    <hr>
+    <!-- 5. Change Event -->
+    Select Your Course:
+    <select id="course">
+        <option value="">Select Course</option>
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="IT">IT</option>
+    </select>
+    <p id="courseResult"></p>
+    <hr>
+    <!-- 6. Submit Event -->
+    <h3>Student Registration Form</h3>
+    <form id="myForm">
+        Name:
+        <input type="text" id="name" required>
+        <br><br>
+        Email:
+        <input type="email" id="email" required>
+        <br><br>
+        <button type="submit">Submit Form</button>
+    </form>
+    <p id="formResult"></p>
+    <script>
+        // 1. CLICK EVENT
+        document.getElementById("clickBtn")
+        .addEventListener("click", function() {
+
+            document.getElementById("clickResult").textContent =
+                "Button clicked successfully!";
+        });
+        // 2. DOUBLE CLICK EVENT
+        document.getElementById("doubleBtn")
+        .addEventListener("dblclick", function() {
+
+            document.getElementById("doubleResult").textContent =
+                "Button double-clicked!";
+        });
+        // 3. MOUSEOVER EVENT
+        document.getElementById("mouseArea")
+        .addEventListener("mouseover", function() {
+
+            this.style.color = "blue";
+            this.textContent = "Mouse is over the heading!";
+        });
+        // MOUSEOUT EVENT
+        document.getElementById("mouseArea")
+        .addEventListener("mouseout", function() {
+
+            this.style.color = "black";
+            this.textContent = "Move Mouse Over This Heading";
+        });
+        // 4. KEYDOWN EVENT
+        document.getElementById("keyInput")
+        .addEventListener("keydown", function() {
+
+            document.getElementById("keyResult").textContent =
+                "A key is pressed!";
+        });
+        // KEYUP EVENT
+        document.getElementById("keyInput")
+        .addEventListener("keyup", function() {
+
+            document.getElementById("keyResult").textContent =
+                "Key released! Entered text: " + this.value;
+        });
+        // 5. CHANGE EVENT
+        document.getElementById("course")
+        .addEventListener("change", function() {
+            document.getElementById("courseResult").textContent =
+                "Selected Course: " + this.value;
+        });
+        // 6. SUBMIT EVENT
+        document.getElementById("myForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+            let studentName =
+                document.getElementById("name").value;
+
+            document.getElementById("formResult").textContent =
+                "Form submitted successfully! Welcome " + studentName;
+        });
+    </script>
+</body>
+</html>
+

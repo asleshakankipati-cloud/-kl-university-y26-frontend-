@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus ERP — Student Portal</title>
+
+<style>
+ * { box-sizing: border-box; }
+
+ body {
+ margin: 0;
+ min-width: 320px;
+ font-family: Arial, sans-serif;
+ color: #202738;
+ background: #f5f6fa;
+ }
+
+ button, input, select { font: inherit; }
+
+ .sidebar {
+ position: fixed;
+ inset: 0 auto 0 0;
+ width: 235px;
+ padding: 24px 15px;
+ background: #fff;
+ border-right: 1px solid #e8eaf0;
+ display: flex;
+ flex-direction: column;
+ }
+
+ .brand {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ padding: 0 10px 36px;
+ font-size: 18px;
+ font-weight: 800;
+ }
+
+ .brand-mark {
+ display: grid;
+ place-items: center;
+ width: 32px;
+ height: 32px;
+ color: white;
+ background: #6558e8;
+ border-radius: 9px;
+ }
+
+ .nav-label {
+ padding: 0 12px 11px;
+ color: #979eac;
+ font-size: 10px;
+ font-weight: bold;
+ letter-spacing: 1px;
+ }
+
+ .nav-item {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ width: 100%;
+ margin: 2px 0;
+ padding: 11px 12px;
+ border: 0;
+ border-radius: 8px;
+ background: transparent;
+ color: #70798b;
+ text-align: left;
+ cursor: pointer;
+ }
+
+ .nav-item:hover, .nav-item.active {
+ background: #f0efff;
+ color: #5d50d8;
+ }
+
+ .nav-item.active { font-weight: bold; }
+ .nav-icon { width: 20px; text-align: center; font-size: 16px; }
+
+ .sidebar-footer {
+ margin-top: auto;
+ padding: 12px;
+ color: #9aa1b0;
+ font-size: 12px;
+ }
+
+ .main { margin-left: 235px; }
+
+ .topbar {
+ height: 70px;
+ padding: 0 34px;
+ background: #fff;
+ border-bottom: 1px solid #e8eaf0;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ }
+
+ .breadcrumb { color: #747d8e; font-size: 13px; }
+ .breadcrumb span { padding: 0 8px; color: #c2c6d0; }
+
+ .user {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ font-size: 13px;
+ font-weight: bold;
+ }
+
+ .avatar {
+ width: 32px;
+ height: 32px;
+ display: grid;
+ place-items: center;
+ border-radius: 50%;
+ background: #e9e7ff;
+ color: #5d50d8;
+ font-size: 11px;
+ }
+
+ .content { max-width: 1300px; margin: auto; padding: 32px 34px 55px; }
+
+ .page-heading {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+ margin-bottom: 24px;
+ }
+
+ .eyebrow {
+ margin: 0 0 7px;
+ color: #979eac;
+ font-size: 10px;
+ font-weight: bold;
+ letter-spacing: 1px;
+ }
+
+ h1 { margin: 0 0 6px; font-size: 27px; }
+ h2 { margin: 0 0 5px; font-size: 15px; }
+ .muted { margin: 0; color: #9299a8; font-size: 13px; }
+
+ .primary {
+ padding: 11px 15px;
+ border: 0;
+ border-radius: 7px;
+ background: #6558e8;
+ color: #fff;
+ font-weight: bold;
+ cursor: pointer;
+ }
+
+ .primary:hover { background: #5145d1; }
+
+ .cards {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 15px;
+ margin-bottom: 19px;
+ }
+
+ .metric, .panel {
+ background: #fff;
+ border: 1px solid #eceef3;
+ border-radius: 10px;
+ }
+
+ .metric { min-height: 125px; padding: 17px; }
+
+ .metric-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ color: #7f8797;
+ font-size: 12px;
+ }
+
+ .metric-icon {
+ display: grid;
+ place-items: center;
+ width: 29px;
+ height: 29px;
+ border-radius: 8px;
+ background: #f1f0ff;
+ color: #6558e8;
+ font-weight: bold;
+ }
+
+ .metric strong { display: block; margin: 12px 0 4px; font-size: 25px; }
+ .metric small { color: #a0a6b2; font-size: 11px; }
+
+ .panel { margin-bottom: 18px; overflow: hidden; }
+
+ .panel-heading {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ padding: 18px 20px;
+ }
+
+ .search, .filter {
+ padding: 9px 11px;
+ border: 1px solid #e5e7ee;
+ border-radius: 7px;
+ outline: none;
+ background: white;
+ font-size: 12px;
+ }
+
+ .search { width: 210px; }
+ .search:focus, .filter:focus { border-color: #8e84ed; }
+
+ .table-wrap { overflow-x: auto; }
+ table { width: 100%; border-collapse: collapse; text-align: left; }
+
+ th {
+ padding: 12px 19px;
+ background: #fafbfc;
+ color: #9ba1ae;
+ font-size: 10px;
+ letter-spacing: .6px;
+ }
+
+ td {
+ padding: 13px 19px;
+ border-top: 1px solid #f0f1f5;
+ color: #697284;
+ font-size: 12px;
+ white-space: nowrap;
+ }
+
+ .student-name { color: #30394b; font-weight: bold; }
+
+ .badge {
+ display: inline-block;
+ padding: 5px 9px;
+ border-radius: 20px;
+ background: #eef8f2;
+ color: #38875a;
+ font-size: 10px;
+ font-weight: bold;
+ }
+
+ .badge.absent, .badge.unpaid { background: #fff0ef; color: #c6514a; }
+ .badge.late, .badge.partial { background: #fff4e7; color: #bd7c28; }
+ .badge.paid { background: #eef8f2; color: #38875a; }
+
+ .empty { padding: 25px; color: #9ba1ae; text-align: center; }
+
+ .form-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 14px;
+ padding: 0 20px 20px;
+ }
+
+ .form-grid label { color: #687184; font-size: 12px; }
+ .form-grid input, .form-grid select {
+ display: block;
+ width: 100%;
+ margin-top: 6px;
+ padding: 10px;
+ border: 1px solid #e5e7ee;
+ border-radius: 7px;
+ background: white;
+ }
+
+ .form-actions { padding: 0 20px 20px; }
+ .notice { padding: 0 20px 18px; color: #9299a8; font-size: 12px; }
+
+ @media (max-width: 900px) {
+ .sidebar { width: 190px; }
+ .main { margin-left: 190px; }
+ .content { padding: 26px 20px; }
+ .cards { grid-template-columns: repeat(2, 1fr); }
+ }
+
+ @media (max-width: 600px) {
+ .sidebar { width: 62px; padding: 20px 7px; }
+ .brand { padding: 0 8px 32px; font-size: 0; }
+ .brand-mark { flex: 0 0 32px; }
+ .nav-label, .nav-item { font-size: 0; }
+ .nav-item { justify-content: center; padding: 12px 5px; }
+ .nav-icon { font-size: 16px; }
+ .sidebar-footer { display: none; }
+ .main { margin-left: 62px; }
+ .topbar { padding: 0 14px; }
+ .content { padding: 22px 12px; }
+ .user-name { display: none; }
+ .cards { gap: 9px; }
+ .metric { padding: 12px; }
+ .search { width: 140px; }
+ .form-grid { grid-template-columns: 1fr; }
+ }
+</style>
+</head>
+
+<body>
+<aside class="sidebar">
+ <div class="brand"><span class="brand-mark">C</span> Campus ERP</div>
+ <div class="nav-label">STUDENT PORTAL</div>
+ <nav id="navigation"></nav>
+ <div class="sidebar-footer">Student services, in one place.</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+ <div class="breadcrumb">Student Portal <span>/</span> <span id="breadcrumb">Dashboard</span></div>
+ <div class="user"><span class="avatar">ST</span><span class="user-name">Student View</span></div>
+ </header>
+ <section class="content" id="content"></section>
+</main>
+
+<script>
+ const pages = [
+ ["Dashboard", "▦"],
+ ["Students", "♙"],
+ ["Attendance", "✓"],
+ ["Fees", "$"]
+ ];
+
+ const defaultStudents = [
+ { id: "STU-1001", name: "Ava Johnson", course: "Computer Science", year: "Year 2", attendance: "Present", fee: "Paid" },
+ { id: "STU-1002", name: "Liam Chen", course: "Business Studies", year: "Year 1", attendance: "Present", fee: "Pending" },
+ { id: "STU-1003", name: "Mia Patel", course: "Computer Science", year: "Year 3", attendance: "Absent", fee: "Paid" },
+ { id: "STU-1004", name: "Noah Williams", course: "Engineering", year: "Year 2", attendance: "Late", fee: "Partial" }
+ ];
+
+ let students = JSON.parse(localStorage.getItem("campusStudents") || "null") || defaultStudents;
+ let currentPage = "Dashboard";
+
+ function saveStudents() {
+ localStorage.setItem("campusStudents", JSON.stringify(students));
+ }
+
+ function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, character => ({
+ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+ })[character]);
+ }
+
+ function renderNavigation() {
+ document.getElementById("navigation").innerHTML = pages.map(([name, icon]) => `
+ <button class="nav-item ${currentPage === name ? "active" : ""}" onclick="setPage('${name}')">
+ <span class="nav-icon">${icon}</span>${name}
+ </button>
+ `).join("");
+ }
+
+ function setPage(page) {
+ currentPage = page;
+ render();
+ }
+
+ function badge(value) {
+ const className = value.toLowerCase().replace(/\s+/g, "-");
+ return `<span class="badge ${className}">${escapeHTML(value)}</span>`;
+ }
+
+ function studentTable(list) {
+ if (!list.length) return `<div class="empty">No student records found.</div>`;
+
+ return `
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr><th>STUDENT ID</th><th>NAME</th><th>COURSE</th><th>YEAR</th><th>ATTENDANCE</th><th>FEES</th></tr>
+ </thead>
+ <tbody>
+ ${list.map(student => `
+ <tr>
+ <td>${escapeHTML(student.id)}</td>
+ <td class="student-name">${escapeHTML(student.name)}</td>
+ <td>${escapeHTML(student.course)}</td>
+ <td>${escapeHTML(student.year)}</td>
+ <td>${badge(student.attendance)}</td>
+ <td>${badge(student.fee)}</td>
+ </tr>
+ `).join("")}
+ </tbody>
+ </table>
+ </div>
+ `;
+ }
+
+ function metric(label, value, note, icon) {
+ return `
+ <div class="metric">
+ <div class="metric-top"><span>${label}</span><span class="metric-icon">${icon}</span></div>
+ <strong>${value}</strong>
+ <small>${note}</small>
+ </div>
+ `;
+ }
+
+ function addStudent() {
+ const name = document.getElementById("studentName").value.trim();
+ const course = document.getElementById("course").value.trim();
+ const year = document.getElementById("year").value;
+
+ if (!name || !course) {
+ alert("Please enter the student's name and course.");
+ return;
+ }
+
+ students.push({
+ id: "STU-" + Date.now().toString().slice(-5),
+ name,
+ course,
+ year,
+ attendance: "Present",
+ fee: "Pending"
+ });
+
+ saveStudents();
+ render();
+ }
+
+ function filterStudents() {
+ const query = (document.getElementById("search")?.value || "").toLowerCase();
+ const filtered = students.filter(student =>
+ `${student.id} ${student.name} ${student.course}`.toLowerCase().includes(query)
+ );
+ document.getElementById("student-results").innerHTML = studentTable(filtered);
+ }
+
+ function render() {
+ renderNavigation();
+ document.getElementById("breadcrumb").textContent = currentPage;
+
+ const presentCount = students.filter(s => s.attendance === "Present").length;
+ const pendingFees = students.filter(s => s.fee !== "Paid").length;
+ let pageContent = "";
+
+ if (currentPage === "Dashboard") {
+ pageContent = `
+ <div class="cards">
+ ${metric("Total students", students.length, "Student records", "♙")}
+ ${metric("Present today", presentCount, "Marked present", "✓")}
+ ${metric("Attendance rate", students.length ? Math.round(presentCount / students.length * 100) + "%" : "0%", "Based on sample records", "%")}
+ ${metric("Fees to review", pendingFees, "Pending or partial", "$")}
+ </div>
+
+ <div class="panel">
+ <div class="panel-heading">
+ <div><h2>Student overview</h2><p class="muted">Student records and current status</p></div>
+ <button class="primary" onclick="setPage('Students')">View students</button>
+ </div>
+ ${studentTable(students.slice(0, 5))}
+ </div>
+ `;
+ }
+
+ if (currentPage === "Students") {
+ pageContent = `
+ <div class="panel">
+ <div class="panel-heading">
+ <div><h2>Student directory</h2><p class="muted">${students.length} student records</p></div>
+ <input class="search" id="search" placeholder="Search students..." oninput="filterStudents()">
+ </div>
+ <div id="student-results">${studentTable(students)}</div>
+ </div>
+
+ <div class="panel">
+ <div class="panel-heading">
+ <div><h2>Add a student</h2><p class="muted">Create a basic student record</p></div>
+ </div>
+ <div class="form-grid">
+ <label>Student name<input id="studentName" placeholder="Enter full name"></label>
+ <label>Course or program<input id="course" placeholder="Enter course"></label>
+ <label>Academic year
+ <select id="year">
+ <option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option>
+ </select>
+ </label>
+ </div>
+ <div class="form-actions"><button class="primary" onclick="addStudent()">Add student</button></div>
+ </div>
+ `;
+ }
+
+ if (currentPage === "Attendance") {
+ pageContent = `
+ <div class="panel">
+ <div class="panel-heading">
+ <div><h2>Attendance</h2><p class="muted">Attendance status in the sample records</p></div>
+ </div>
+ ${studentTable(students)}
+ <p class="notice">This demo displays attendance status. It does not record class-by-class attendance.</p>
+ </div>
+ `;
+ }
+
+ if (currentPage === "Fees") {
+ const feeStudents = students.filter(student => student.fee !== "Paid");
+ pageContent = `
+ <div class="panel">
+ <div class="panel-heading">
+ <div><h2>Fee status</h2><p class="muted">Students with pending or partial fee status</p></div>
+ </div>
+ ${studentTable(feeStudents)}
+ <p class="notice">This demo tracks fee status only; it does not process payments or store financial details.</p>
+ </div>
+ `;
+ }
+
+ document.getElementById("content").innerHTML = `
+ <div class="page-heading">
+ <div>
+ <p class="eyebrow">CAMPUS MANAGEMENT</p>
+ <h1>${currentPage}</h1>
+ <p class="muted">Student information and campus services at a glance.</p>
+ </div>
+ </div>
+ ${pageContent}
+ `;
+ }
+
+ render();
+</script>
+</body>
+</html>
